@@ -1,0 +1,160 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Checkout - FreshMart{% endblock %}
+
+{% block content %}
+
+<div class="checkout-page">
+    <h1 class="page-title">🛒 Order Summary</h1>
+
+    <div class="checkout-container">
+        <!-- ORDER ITEMS -->
+        <div class="checkout-items">
+            <h2>Items in your order</h2>
+            {% for item in cart_items %}
+            <div class="checkout-item">
+                <div class="checkout-item-info">
+                    <strong>{{ item.product.name }}</strong>
+                    <span>₹{{ item.product.price }} × {{ item.quantity }}</span>
+                </div>
+                <div class="checkout-item-total">
+                    ₹{{ item.get_total }}
+                </div>
+            </div>
+            {% endfor %}
+
+            <div class="checkout-total">
+                <span>Total Amount:</span>
+                <span class="total-amount">₹{{ total }}</span>
+            </div>
+        </div>
+
+        <!-- CUSTOMER DETAILS FORM -->
+        <div class="checkout-form-section">
+            <h2>Delivery Details</h2>
+            <form method="POST" class="checkout-form">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" class="form-input" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="text" id="phone" name="phone" class="form-input" placeholder="Enter your phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Delivery Address</label>
+                    <textarea id="address" name="address" class="form-input" placeholder="Enter your full delivery address" rows="3" required></textarea>
+                </div>
+
+                <h2 class="checkout-payment-heading">Payment Method</h2>
+                <div class="form-group">
+                    <label>Choose how you will pay</label>
+                    <div class="checkout-radio-row">
+                        <label class="checkout-radio-option">
+                            <input type="radio" name="payment_method_ui" value="cod" id="pay_cod" checked>
+                            <span>Cash on Delivery</span>
+                        </label>
+                        <label class="checkout-radio-option">
+                            <input type="radio" name="payment_method_ui" value="online" id="pay_online">
+                            <span>Online Payment</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="checkout-online-block" class="checkout-payment-panel" aria-hidden="true">
+                    <div class="checkout-payment-nested">
+                        <div class="form-group checkout-online-type-group">
+                            <label>Online payment type</label>
+                            <div class="checkout-radio-row">
+                                <label class="checkout-radio-option">
+                                    <input type="radio" name="payment_online_type_ui" value="upi" id="pay_online_upi" checked>
+                                    <span>UPI</span>
+                                </label>
+                                <label class="checkout-radio-option">
+                                    <input type="radio" name="payment_online_type_ui" value="card" id="pay_online_card">
+                                    <span>Debit Card</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="checkout-upi-fields" class="checkout-payment-panel is-visible">
+                            <div class="form-group">
+                                <label for="checkout_upi_id">Enter UPI ID</label>
+                                <input type="text" id="checkout_upi_id" class="form-input" placeholder="yourname@upi" autocomplete="off" inputmode="email">
+                            </div>
+                        </div>
+
+                        <div id="checkout-card-fields" class="checkout-payment-panel">
+                            <div class="form-group">
+                                <label for="checkout_card_number">Card Number</label>
+                                <input type="text" id="checkout_card_number" class="form-input" placeholder="0000 0000 0000 0000" maxlength="19" autocomplete="off" inputmode="numeric">
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout_card_name">Card Holder Name</label>
+                                <input type="text" id="checkout_card_name" class="form-input" placeholder="Name on card" autocomplete="off">
+                            </div>
+                            <div class="checkout-expiry-cvv">
+                                <div class="form-group">
+                                    <label for="checkout_card_expiry">Expiry Date</label>
+                                    <input type="text" id="checkout_card_expiry" class="form-input" placeholder="MM/YY" maxlength="5" autocomplete="off" inputmode="numeric">
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkout_card_cvv">CVV</label>
+                                    <input type="password" id="checkout_card_cvv" class="form-input" placeholder="•••" maxlength="4" autocomplete="off" inputmode="numeric">
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="checkout-payment-hint">This is a UI preview only. No payment is processed and card or UPI details are not saved.</p>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full btn-large">🎉 Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <div style="text-align:center; margin-top:20px;">
+        <a href="{% url 'cart' %}" class="btn btn-outline">← Back to Cart</a>
+    </div>
+</div>
+
+<script>
+(function () {
+    var payCod = document.getElementById('pay_cod');
+    var payOnline = document.getElementById('pay_online');
+    var onlineBlock = document.getElementById('checkout-online-block');
+    var payUpi = document.getElementById('pay_online_upi');
+    var payCard = document.getElementById('pay_online_card');
+    var upiFields = document.getElementById('checkout-upi-fields');
+    var cardFields = document.getElementById('checkout-card-fields');
+
+    function syncMainPayment() {
+        var isOnline = payOnline && payOnline.checked;
+        if (onlineBlock) {
+            onlineBlock.classList.toggle('is-visible', !!isOnline);
+            onlineBlock.setAttribute('aria-hidden', isOnline ? 'false' : 'true');
+        }
+        syncOnlineType();
+    }
+
+    function syncOnlineType() {
+        if (!payUpi || !upiFields || !cardFields) return;
+        var showUpi = payUpi.checked;
+        upiFields.classList.toggle('is-visible', showUpi);
+        cardFields.classList.toggle('is-visible', !showUpi);
+    }
+
+    if (payCod) payCod.addEventListener('change', syncMainPayment);
+    if (payOnline) payOnline.addEventListener('change', syncMainPayment);
+    if (payUpi) payUpi.addEventListener('change', syncOnlineType);
+    if (payCard) payCard.addEventListener('change', syncOnlineType);
+    syncMainPayment();
+})();
+</script>
+
+{% endblock %}

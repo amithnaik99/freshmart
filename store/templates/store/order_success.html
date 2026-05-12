@@ -1,0 +1,40 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Order Confirmed - FreshMart{% endblock %}
+
+{% block content %}
+
+<div class="success-page">
+    <div class="success-card">
+        <div class="success-icon">🎉</div>
+        <h1>Order Placed Successfully!</h1>
+        <p class="order-id-display">Order ID: <strong>{{ order.order_id }}</strong></p>
+
+        <div class="success-details">
+            <h3>Order Details</h3>
+            <div class="success-info">
+                <p><strong>Name:</strong> {{ order.name }}</p>
+                <p><strong>Phone:</strong> {{ order.phone }}</p>
+                <p><strong>Address:</strong> {{ order.address }}</p>
+                <p><strong>Status:</strong> <span class="status-badge status-{{ order.status|lower }}">{{ order.status }}</span></p>
+            </div>
+
+            <h3>Items Ordered</h3>
+            {% for item in order_items %}
+            <div class="success-item">
+                <span>{{ item.product.name }} × {{ item.quantity }}</span>
+                <span>₹{{ item.get_total }}</span>
+            </div>
+            {% endfor %}
+
+            <div class="success-total">
+                <span>Total:</span>
+                <span>₹{{ order.total_amount }}</span>
+            </div>
+        </div>
+
+        <a href="{% url 'products' %}" class="btn btn-primary btn-large">Continue Shopping →</a>
+    </div>
+</div>
+
+{% endblock %}

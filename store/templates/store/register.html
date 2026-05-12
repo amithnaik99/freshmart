@@ -1,0 +1,49 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Register - FreshMart{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+    <div class="auth-card">
+        <!-- Left side decorative panel -->
+        <div class="auth-left auth-left-register">
+            <div class="auth-left-content">
+                <h2>Join FreshMart! 🎉</h2>
+                <p>Create your account and start ordering fresh groceries today.</p>
+            </div>
+        </div>
+
+        <!-- Right side registration form -->
+        <div class="auth-right">
+            <h2 class="auth-title">Create Account</h2>
+            <p class="auth-subtitle">Fill in the details below</p>
+
+            <form method="POST" class="auth-form">
+                {% csrf_token %}
+
+                {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                    <div class="form-error">
+                        {% for error in field.errors %}
+                        <small>{{ error }}</small>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+
+                <button type="submit" class="btn btn-primary btn-full">Create Account →</button>
+            </form>
+
+            <p class="auth-footer">
+                Already have an account? <a href="{% url 'login' %}">Login here</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

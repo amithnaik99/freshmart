@@ -1,0 +1,148 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreshMart Grocery</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    padding:20px 60px;
+    background: rgba(0,128,0,0.7);
+    color:white;
+}
+
+nav h2{
+    font-family:'Playfair Display', serif;
+}
+
+nav a{
+    text-decoration:none;
+    margin-left:25px;
+    color:white;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+    url('grocery.jpeg');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:55px;
+    font-family:'Playfair Display', serif;
+}
+
+.hero p{
+    margin:15px 0;
+    font-size:18px;
+}
+
+/* BUTTON */
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 30px;
+    background:#27ae60;
+    border-radius:25px;
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#1e8449;
+}
+
+/* HIGHLIGHT */
+.highlight{
+    padding:60px 20px;
+    text-align:center;
+}
+
+.highlight h2{
+    margin-bottom:20px;
+}
+
+.highlight p{
+    max-width:600px;
+    margin:auto;
+    color:#555;
+}
+
+/* FOOTER */
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h2>FreshMart 🛒</h2>
+    <div>
+        <a href="frontpage.html">Home</a>
+        <a href="product.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <div>
+        <h1>Fresh Groceries Delivered</h1>
+        <p>Healthy food at your doorstep</p>
+        <a href="product.html" class="btn">Shop Now</a>
+    </div>
+</div>
+
+<!-- HIGHLIGHT -->
+<div class="highlight">
+    <h2>Why Choose FreshMart?</h2>
+    <p>
+        We provide fresh, organic, and high-quality groceries delivered directly
+        to your home. Enjoy fast delivery, affordable prices, and a wide range
+        of products for your daily needs.
+    </p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 FreshMart Grocery Store
+</footer>
+
+</body>
+</html>

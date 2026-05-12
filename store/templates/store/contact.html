@@ -1,0 +1,81 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Contact - FreshMart{% endblock %}
+
+{% block content %}
+
+<!-- HERO BANNER -->
+<div class="page-hero" style="background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('{% static 'store/images/grocery.jpeg' %}'); background-size:cover; background-position:center;">
+    <h1>Contact Us</h1>
+    <p>We'd love to hear from you</p>
+</div>
+
+<!-- CONTACT SECTION -->
+<div class="contact-section">
+    <!-- CONTACT FORM -->
+    <div class="contact-form-box">
+        <h2>Send us a Message</h2>
+        <form method="POST" class="contact-form">
+            {% csrf_token %}
+
+            {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                <div class="form-error">
+                    {% for error in field.errors %}
+                    <small>{{ error }}</small>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary btn-full">Send Message ✉️</button>
+        </form>
+    </div>
+
+    <!-- STORE INFO -->
+    <div class="contact-info-box">
+        <h2>FreshMart Store</h2>
+        <div class="info-item">
+            <span class="info-icon">📍</span>
+            <div>
+                <strong>Location</strong>
+                <p>Murudeshwar, Karnataka</p>
+            </div>
+        </div>
+        <div class="info-item">
+            <span class="info-icon">🏬</span>
+            <div>
+                <strong>Shop Name</strong>
+                <p>FreshMart Grocery</p>
+            </div>
+        </div>
+        <div class="info-item">
+            <span class="info-icon">📞</span>
+            <div>
+                <strong>Phone</strong>
+                <p>+91 9876543210</p>
+            </div>
+        </div>
+        <div class="info-item">
+            <span class="info-icon">📧</span>
+            <div>
+                <strong>Email</strong>
+                <p>support@freshmart.com</p>
+            </div>
+        </div>
+        <div class="info-item">
+            <span class="info-icon">🕒</span>
+            <div>
+                <strong>Hours</strong>
+                <p>8 AM – 10 PM (All days)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

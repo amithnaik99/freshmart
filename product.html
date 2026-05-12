@@ -1,0 +1,426 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products - FreshMart</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Poppins', sans-serif;
+    padding-top:80px;
+    background:#f5f5f5;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed; top:0; width:100%;
+    display:flex; justify-content:space-between;
+    padding:20px 60px;
+    background: rgba(0,128,0,0.85);
+    color:white; z-index:1000;
+}
+nav a{color:white; text-decoration:none; margin-left:20px;}
+
+/* HERO */
+.hero{
+    height:40vh;
+    background:linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+    url('grocery.jpeg');
+    background-size:cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+/* SEARCH */
+.search-box{
+    text-align:center;
+    margin:20px;
+}
+
+.search-box input{
+    width:300px;
+    padding:12px;
+    border-radius:25px;
+    border:2px solid black;
+}
+
+/* PRODUCTS */
+.products{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+    padding:20px;
+}
+
+/* CARD */
+.card{
+    background:#e8e8e8;
+    width:250px;
+    border-radius:15px;
+    padding:15px;
+    text-align:center;
+}
+
+.card img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.price{color:green;font-weight:bold;}
+
+/* BUTTONS */
+button{
+    margin-top:10px;
+    padding:10px;
+    width:100%;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.cart-btn{background:#27ae60;color:white;}
+.order-btn{background:#e67e22;color:white;margin-top:8px;}
+
+/* FOOTER */
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>FreshMart 🛒</h2>
+    <div>
+        <a href="frontpage.html">Home</a>
+        <a href="product.html">Products</a>
+        <a href="cart.html">Cart (<span id="cartCount">0</span>)</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<div class="hero">
+    <h1>Our Products</h1>
+</div>
+
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search products...">
+</div>
+
+<div class="products">
+
+<!-- PRODUCTS -->
+
+<div class="card">
+    <img src="apple.jpeg">
+    <h3>Apple</h3>
+    <p class="price">₹120/kg</p>
+    <button class="cart-btn" onclick="addToCart('Apple',120)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Apple',120)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="banana.jpeg">
+    <h3>Banana</h3>
+    <p class="price">₹50/dozen</p>
+    <button class="cart-btn" onclick="addToCart('Banana',50)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Banana',50)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="milk.jpeg">
+    <h3>Milk</h3>
+    <p class="price">₹60/litre</p>
+    <button class="cart-btn" onclick="addToCart('Milk',60)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Milk',60)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="chips.jpeg">
+    <h3>Chips</h3>
+    <p class="price">₹20/pack</p>
+    <button class="cart-btn" onclick="addToCart('Chips',20)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Chips',20)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="tomato.jpeg">
+    <h3>Tomato</h3>
+    <p class="price">₹30/kg</p>
+    <button class="cart-btn" onclick="addToCart('Tomato',30)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Tomato',30)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="potato.jpeg">
+    <h3>Potato</h3>
+    <p class="price">₹70/kg</p>
+    <button class="cart-btn" onclick="addToCart('Potato',70)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Potato',70)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="grapes.jpeg">
+    <h3>Grapes</h3>
+    <p class="price">₹50/kg</p>
+    <button class="cart-btn" onclick="addToCart('Grapes',50)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Grapes',50)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="biscuit.jpeg">
+    <h3>Biscuit</h3>
+    <p class="price">₹10/pack</p>
+    <button class="cart-btn" onclick="addToCart('Biscuit',10)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Biscuit',10)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="butter.jpeg">
+    <h3>Butter</h3>
+    <p class="price">₹30/pack</p>
+    <button class="cart-btn" onclick="addToCart('Butter',30)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Butter',30)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="cucumber.jpeg">
+    <h3>Cucumber</h3>
+    <p class="price">₹40/kg</p>
+    <button class="cart-btn" onclick="addToCart('Cucumber',40)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Cucmber',40)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="onion.jpeg">
+    <h3>Onion</h3>
+    <p class="price">₹50/kg</p>
+    <button class="cart-btn" onclick="addToCart('Onion',50)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Onion',50)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="mango.jpeg">
+    <h3>Mango</h3>
+    <p class="price">₹50/kg</p>
+    <button class="cart-btn" onclick="addToCart('Mango',50)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Mango',50)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="carrot.jpeg">
+    <h3>Carrot</h3>
+    <p class="price">₹30/kg</p>
+    <button class="cart-btn" onclick="addToCart('Carrot',30)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Carrot',30)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="capsicum.jpeg">
+    <h3>Capsicum</h3>
+    <p class="price">₹65/kg</p>
+    <button class="cart-btn" onclick="addToCart('Capsicum',65)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Capsicum',65)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="icecream.jpeg">
+    <h3>Icecream</h3>
+    <p class="price">₹10/pack</p>
+    <button class="cart-btn" onclick="addToCart('Icecream',10)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Icecream',10)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="cabbage.jpeg">
+    <h3>Cabbage</h3>
+    <p class="price">₹40/pack</p>
+    <button class="cart-btn" onclick="addToCart('Cabbage',40)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Cabbage',40)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="rice.jpeg">
+    <h3>Rice</h3>
+    <p class="price">₹50/kg</p>
+    <button class="cart-btn" onclick="addToCart('Rice',50)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Rice',50)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="watermelon.jpeg">
+    <h3>Watermelon</h3>
+    <p class="price">₹70/kg</p>
+    <button class="cart-btn" onclick="addToCart('Watermelon',70)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Watermelon',70)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="fenugreek seeds.jpeg">
+    <h3>Fenugreek seeds</h3>
+    <p class="price">₹120/kg</p>
+    <button class="cart-btn" onclick="addToCart('Fenugreek seeds',120)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Fenugreek seeds',120)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="cumin seeds.jpeg">
+    <h3>Cumin seeds</h3>
+    <p class="price">₹400/kg</p>
+    <button class="cart-btn" onclick="addToCart('Cumin seeds',400)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Cumin seeds',400)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="badam.jpeg">
+    <h3>Badam</h3>
+    <p class="price">₹750/kg</p>
+    <button class="cart-btn" onclick="addToCart('Badam',750)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Badam',750)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="green gram.jpeg">
+    <h3>Green gram</h3>
+    <p class="price">₹120/kg</p>
+    <button class="cart-btn" onclick="addToCart('Green gram',120)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Green gram',120)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="wheat.jpeg">
+    <h3>Wheat flour</h3>
+    <p class="price">₹68/pack</p>
+    <button class="cart-btn" onclick="addToCart('Wheat flour',68)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Wheat flour',68)">Order Now</button>
+</div>
+
+
+<div class="card">
+    <img src="coffee.jpeg">
+    <h3>Coffee powder</h3>
+    <p class="price">₹60/pack</p>
+    <button class="cart-btn" onclick="addToCart('Coffee powder',60)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Coffee powder',60)">Order Now</button>
+</div>
+
+
+<div class="card">
+    <img src="sugar.jpeg">
+    <h3>Sugar</h3>
+    <p class="price">₹55/kg</p>
+    <button class="cart-btn" onclick="addToCart('Sugar',55)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Sugar',55)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="salt.jpeg">
+    <h3>Salt</h3>
+    <p class="price">₹17/pack</p>
+    <button class="cart-btn" onclick="addToCart('Salt',17)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Salt',17)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="jaggery.jpeg">
+    <h3>Jaggery</h3>
+    <p class="price">₹40/kg</p>
+    <button class="cart-btn" onclick="addToCart('Jaggery',40)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Jaggery',40)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="green chilli.jpeg">
+    <h3>Green chilli</h3>
+    <p class="price">₹20/kg</p>
+    <button class="cart-btn" onclick="addToCart('Green chilli',20)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Green chilli',20)">Order Now</button>
+</div>
+
+<div class="card">
+    <img src="chilli.jpeg">
+    <h3>Chilli</h3>
+    <p class="price">₹350/kg</p>
+    <button class="cart-btn" onclick="addToCart('Chilli',350)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Chilli',350)">Order Now</button>
+</div>
+
+
+<div class="card">
+    <img src="sambar.jpeg">
+    <h3>Sambar powders</h3>
+    <p class="price">₹20/pack</p>
+    <button class="cart-btn" onclick="addToCart('Sambar powders',20)">Add to Cart</button>
+    <button class="order-btn" onclick="orderNow('Sambar powders',20)">Order Now</button>
+</div>
+
+
+</div>
+
+<footer>© 2026 FreshMart Grocery Store</footer>
+
+<script>
+
+/* CART */
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+updateCartCount();
+
+function addToCart(name, price){
+    cart.push({name, price, qty:1});
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    alert(name + " added to cart");
+}
+
+function updateCartCount(){
+    document.getElementById("cartCount").innerText = cart.length;
+}
+
+/* 🔥 ORDER NOW (IMPORTANT CONNECTION) */
+function orderNow(name, price){
+
+    let product = [
+        {
+            name: name,
+            price: price,
+            qty: 1
+        }
+    ];
+
+    localStorage.setItem("checkoutCart", JSON.stringify(product));
+
+    window.location.href = "order.html";
+}
+
+/* SEARCH */
+document.getElementById("searchInput").addEventListener("keyup", function(){
+    let filter = this.value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+        card.style.display = card.innerText.toLowerCase().includes(filter)
+        ? "block"
+        : "none";
+    });
+});
+
+</script>
+
+</body>
+</html>

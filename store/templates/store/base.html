@@ -1,0 +1,97 @@
+{% comment %}
+base.html - Main layout template for FreshMart Grocery Store
+
+This is the BASE TEMPLATE that all other pages extend.
+It contains the common elements:
+- HTML head (fonts, CSS, meta tags)
+- Navigation bar
+- Messages (success/error alerts)
+- Footer
+- Content block for child templates
+{% endcomment %}
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FreshMart Grocery{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Our custom CSS -->
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- ============================================ -->
+    <!-- NAVIGATION BAR - appears on all pages        -->
+    <!-- ============================================ -->
+    <nav class="navbar">
+        <a href="{% url 'home' %}" class="nav-logo">FreshMart 🛒</a>
+
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'products' %}">Products</a>
+
+            {% if user.is_authenticated %}
+                <!-- Show cart & logout if logged in -->
+                <a href="{% url 'cart' %}">Cart</a>
+                <a href="{% url 'contact' %}">Contact</a>
+                <a href="{% url 'admin_login' %}" class="nav-btn nav-btn-admin">🔑 Admin Login</a>
+                <a href="{% url 'logout' %}" class="nav-btn nav-btn-outline">Logout ({{ user.username }})</a>
+            {% else %}
+                <!-- Show login & register if NOT logged in -->
+                <a href="{% url 'contact' %}">Contact</a>
+                <a href="{% url 'admin_login' %}" class="nav-btn nav-btn-admin">🔑 Admin Login</a>
+                <a href="{% url 'login' %}" class="nav-btn">Login</a>
+                <a href="{% url 'register' %}" class="nav-btn nav-btn-outline">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- ============================================ -->
+    <!-- FLASH MESSAGES - success/error notifications -->
+    <!-- ============================================ -->
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+            <span class="alert-close" onclick="this.parentElement.remove()">&times;</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- ============================================ -->
+    <!-- MAIN CONTENT - each page fills this block    -->
+    <!-- ============================================ -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- ============================================ -->
+    <!-- FOOTER - appears on all pages                -->
+    <!-- ============================================ -->
+    <footer class="footer">
+        <p>&copy; 2026 FreshMart Grocery Store. All rights reserved.</p>
+    </footer>
+
+    <!-- Auto-dismiss flash messages after 4 seconds -->
+    <script>
+        setTimeout(function() {
+            document.querySelectorAll('.alert').forEach(function(el) {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(-20px)';
+                setTimeout(function() { el.remove(); }, 400);
+            });
+        }, 4000);
+    </script>
+
+</body>
+</html>

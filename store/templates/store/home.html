@@ -1,0 +1,125 @@
+{% comment %}
+home.html - Landing Page for FreshMart Grocery Store
+
+This is a STANDALONE page (does not extend base.html) because the landing
+page has its own minimal navbar (logo only, no nav links).
+The login form submits to the existing login_view via {% url 'login' %}.
+{% endcomment %}
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshMart - Fresh Groceries Delivered</title>
+    <meta name="description" content="FreshMart — Fresh groceries delivered to your doorstep. Quality you can trust.">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Our custom CSS -->
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}?v=2">
+</head>
+
+<body class="landing-page">
+
+    <!-- ============================================ -->
+    <!-- FULLSCREEN BACKGROUND with dark overlay      -->
+    <!-- ============================================ -->
+    <div class="landing-bg" style="background-image: url('{% static 'store/images/grocery.jpeg' %}');"></div>
+    <div class="landing-overlay"></div>
+
+    <!-- ============================================ -->
+    <!-- MINIMAL NAVBAR — logo only, no nav links     -->
+    <!-- ============================================ -->
+    <nav class="landing-navbar">
+        <span class="landing-logo">FreshMart 🛒</span>
+    </nav>
+
+    <!-- ============================================ -->
+    <!-- FLASH MESSAGES — login errors etc.           -->
+    <!-- ============================================ -->
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+            <span class="alert-close" onclick="this.parentElement.remove()">&times;</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- ============================================ -->
+    <!-- CENTERED CONTENT                             -->
+    <!-- ============================================ -->
+    <div class="landing-container">
+
+        <!-- Branding -->
+        <div class="landing-branding">
+            <div class="landing-icon">🛒</div>
+            <h1 class="landing-title">FreshMart</h1>
+            <p class="landing-subtitle">Fresh Groceries Delivered</p>
+            <p class="landing-desc">Healthy food at your doorstep — quality you can trust.</p>
+        </div>
+
+        {% if user.is_authenticated %}
+        <!-- ============================================ -->
+        <!-- ALREADY LOGGED IN — show welcome + CTA      -->
+        <!-- ============================================ -->
+        <div class="landing-login-card">
+            <div class="landing-card-header">
+                <h2>Welcome back, {{ user.username }}! 👋</h2>
+                <p>You're already logged in.</p>
+            </div>
+            <a href="{% url 'products' %}" class="btn btn-primary btn-full btn-large landing-btn">Continue Shopping →</a>
+        </div>
+
+        {% else %}
+        <!-- ============================================ -->
+        <!-- LOGIN CARD — submits to existing login_view  -->
+        <!-- ============================================ -->
+        <div class="landing-login-card">
+            <div class="landing-card-header">
+                <h2>Welcome !</h2>
+                <p>Sign in to start shopping</p>
+            </div>
+
+            <form method="POST" action="{% url 'home' %}" class="landing-form" id="landing-login-form">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" class="form-input landing-input" placeholder="Enter your username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-input landing-input" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" id="landing-login-btn" class="btn btn-primary btn-full btn-large landing-btn">Login →</button>
+            </form>
+
+            <p class="landing-card-footer">
+                Don't have an account? <a href="{% url 'register' %}">Register here</a>
+            </p>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <!-- Auto-dismiss flash messages after 4 seconds -->
+    <script>
+        setTimeout(function() {
+            document.querySelectorAll('.alert').forEach(function(el) {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(-20px)';
+                setTimeout(function() { el.remove(); }, 400);
+            });
+        }, 4000);
+    </script>
+
+</body>
+</html>

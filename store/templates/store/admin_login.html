@@ -1,0 +1,70 @@
+{% comment %}
+admin_login.html - Admin Panel Login Page
+
+Separate login page for admin/superuser accounts.
+Only superusers can access the admin dashboard.
+{% endcomment %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - FreshMart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+</head>
+<body class="admin-body">
+
+    <!-- FLASH MESSAGES -->
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+            <span class="alert-close" onclick="this.parentElement.remove()">&times;</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="admin-login-page">
+        <div class="admin-login-card">
+            <div class="admin-login-icon">🔑</div>
+            <h1>Admin Panel</h1>
+            <p>FreshMart Management System</p>
+
+            <form method="POST" class="auth-form">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="username">Admin Username</label>
+                    <input type="text" id="username" name="username" class="form-input" placeholder="Enter admin username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-input" placeholder="Enter password" required>
+                </div>
+
+                <button type="submit" class="btn btn-admin btn-full">Login to Dashboard →</button>
+            </form>
+
+            <p class="auth-footer">
+                <a href="{% url 'home' %}">← Back to Store</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        setTimeout(function() {
+            document.querySelectorAll('.alert').forEach(function(el) {
+                el.style.opacity = '0';
+                setTimeout(function() { el.remove(); }, 400);
+            });
+        }, 4000);
+    </script>
+
+</body>
+</html>

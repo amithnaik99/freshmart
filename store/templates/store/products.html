@@ -1,0 +1,44 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Products - FreshMart{% endblock %}
+
+{% block content %}
+
+<!-- HERO BANNER -->
+<div class="page-hero" style="background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('{% static 'store/images/grocery.jpeg' %}'); background-size:cover; background-position:center;">
+    <h1>Our Products</h1>
+    <p>Browse our fresh collection of groceries</p>
+</div>
+
+<!-- SEARCH BAR -->
+<div class="search-section">
+    <form method="GET" action="{% url 'products' %}" class="search-form">
+        <input type="text" name="search" value="{{ search_query }}" placeholder="🔍 Search products..." class="search-input">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+</div>
+
+<!-- PRODUCT GRID -->
+<div class="products-grid">
+    {% for product in products %}
+    <div class="product-card">
+        <div class="product-image-wrapper">
+            <img src="{% static 'store/images/products/' %}{{ product.image }}" alt="{{ product.name }}" class="product-image">
+        </div>
+        <div class="product-info">
+            <h3 class="product-name">{{ product.name }}</h3>
+            <span class="product-category">{{ product.category }}</span>
+            <p class="product-price">₹{{ product.price }}/{{ product.unit }}</p>
+            <a href="{% url 'add_to_cart' product.id %}" class="btn btn-cart">🛒 Add to Cart</a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="empty-state">
+        <h3>No products found 😔</h3>
+        <p>Try a different search term</p>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
